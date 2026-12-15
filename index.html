@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu regalo de Papá Noel 🎅</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#9E1B25;color:#4A2A12}
+.w{max-width:560px;margin:0 auto;padding:18px}
+h1{color:#FFF3D6;text-align:center;font-size:28px;margin:18px 0 4px}
+.s{color:#F8DE8A;text-align:center;margin:0 0 18px}
+.c{background:#FFF8E6;border:3px solid #D9A21E;border-radius:18px;padding:14px 16px;margin:12px 0}
+.c h2{margin:0 0 4px;font-size:19px;color:#9E1B25}.c p{margin:2px 0;font-size:15px}
+.w2{font-size:13px;color:#7A4A1F}
+.b{display:block;margin-top:10px;background:#9E1B25;color:#fff;text-align:center;text-decoration:none;padding:11px;border-radius:30px;font-weight:bold}
+audio{width:100%;margin-top:8px}.m{color:#FFF3D6;text-align:center;padding:30px}
+.sh{display:flex;gap:8px;margin:18px 0}.sh a{flex:1;background:#2E7D32;color:#fff;text-align:center;padding:11px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:14px}
+</style></head><body><div class="w" id="r"><p class="m">Preparando la magia… ✨</p></div>
+<script>
+const U="https://emeycqitsngiwhvdnlzk.supabase.co/functions/v1/noel-extras";
+const t=new URLSearchParams(location.search).get("t")||"";const r=document.getElementById("r");
+const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function go(){try{for(let i=0;i<12;i++){const x=await fetch(U+"?t="+t);const d=await x.json();
+if(x.status==202){r.innerHTML='<p class="m">Preparando la magia… '+d.listos+' de '+d.total+' ✨</p>';continue}
+if(!x.ok)throw 0;return show(d)}}catch(_){}r.innerHTML='<p class="m">No pudimos abrir este enlace. Escríbenos por WhatsApp y te ayudamos.</p>'}
+function show(d){const link=location.href,txt=encodeURIComponent("🎅 El regalo de Papá Noel para "+d.nombre+": "+link);
+let h='<h1>🎅 El regalo de '+e(d.nombre)+'</h1><p class="s">Todo lo que Papá Noel preparó, en un solo lugar</p>';
+for(const it of d.items){h+='<div class="c"><h2>'+e(it.titulo)+'</h2><p>'+e(it.descripcion)+'</p><p class="w2">📅 '+e(it.cuando)+'</p>';
+for(const a of it.archivos){if(a.tipo=="mp3")h+=(a.etiqueta?'<p class="w2">'+e(a.etiqueta)+'</p>':'')+'<audio controls src="'+a.url+'"></audio>';
+h+='<a class="b" href="'+a.url+'" download>⬇ Descargar'+(a.etiqueta?' · '+e(a.etiqueta):'')+'</a>'}h+='</div>'}
+h+='<div class="sh"><a href="https://wa.me/?text='+txt+'">Compartir por WhatsApp</a><a href="mailto:?subject='+encodeURIComponent("El regalo de Papá Noel para "+d.nombre)+'&body='+txt+'">Compartir por correo</a></div>';
+h+='<p class="w2" style="color:#F8DE8A;text-align:center">Los botones de descarga funcionan unas 6 horas; vuelve a abrir este enlace para renovarlos.</p>';r.innerHTML=h}
+go();
+</script></body></html>
